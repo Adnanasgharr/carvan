@@ -1,9 +1,16 @@
 /**
  * Root domain for client subdomains: <slug>.<ROOT_DOMAIN>.
- * Leave empty until the domain is decided — <slug>.localhost works without it.
- * Example: "example.com"
+ * Each client subdomain must also be added in Vercel → Settings → Domains (+ the DNS record Vercel shows).
  */
-export const ROOT_DOMAIN = "";
+export const ROOT_DOMAIN = "konvoystudio.com";
+
+/**
+ * Extra hostnames → client slug. Used for free Vercel aliases, because <slug>.vercel.app is often
+ * already taken by someone else. Add the same hostname in Vercel → Settings → Domains.
+ */
+export const HOST_ALIASES: Record<string, string> = {
+  "carvan-repair.vercel.app": "carvan",
+};
 
 /** Port used for local preview links (<slug>.localhost:PORT). */
 export const LOCAL_PORT = 3124;

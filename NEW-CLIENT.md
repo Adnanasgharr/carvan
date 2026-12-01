@@ -139,7 +139,10 @@ inactive accounts), and the pitch hook. Then wait.
 - One commit per client: `Add <Business> client (<owner>, <city>)`. If images are large, push one commit
   per image folder with `[skip deploy]` in the message, and only the final code commit deploys.
 - Update the log to "Pushed <date>, pitch not written yet".
-- Remind me: add `<slug>.<domain>` in Vercel → Domains, and the CNAME at the DNS provider.
+- Before pushing: pick a free `<name>.vercel.app` (check it returns `DEPLOYMENT_NOT_FOUND`) and add it to
+  `HOST_ALIASES` in `sites/settings.ts`.
+- Remind me: in Vercel → this project → Settings → Domains add `<name>.vercel.app` and `<slug>.konvoystudio.com`,
+  then add the DNS record Vercel shows for `<slug>` at the konvoystudio.com DNS provider.
 
 ---
 
