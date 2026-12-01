@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Heading } from "@/sites/types";
+import Icon from "./Icon";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 import { Button, PreTitle } from "./ui";
 
@@ -33,7 +34,7 @@ export default function Services({ heading, services }: { heading: Heading; serv
               </div>
               <div className="grid gap-3 p-6">
                 <span className="relative -mt-[46px] grid size-11 place-items-center rounded-[10px] border-4 border-white bg-brand text-xl text-ink box-content">
-                  {s.icon}
+                  <Icon name={s.icon} className="size-5" />
                 </span>
                 <h3 className="text-[22px]">{s.title}</h3>
                 <p>{s.text}</p>

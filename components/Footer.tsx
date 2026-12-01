@@ -9,9 +9,18 @@ import { ease } from "./motion";
 import { Marquee } from "./Ticker";
 import { Button, Logo, PreTitle } from "./ui";
 
-type Props = { name: string; links: { label: string; href: string }[]; contact: Site["contact"]; socials?: Site["socials"]; footer: Site["footer"] };
+type Props = {
+  name: string;
+  links: { label: string; href: string }[];
+  contact: Site["contact"];
+  socials?: Site["socials"];
+  footer: Site["footer"];
+  logoIcon?: "car" | "caravan";
+  trademark?: boolean;
+  bookLabel: string;
+};
 
-export default function Footer({ name, links, contact, socials = [], footer }: Props) {
+export default function Footer({ name, links, contact, socials = [], footer, logoIcon, trademark, bookLabel }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
@@ -35,7 +44,7 @@ export default function Footer({ name, links, contact, socials = [], footer }: P
           <h2 className="mb-9 max-w-[12ch] text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.95] text-white">{footer.ctaTitle}</h2>
           <div className="flex flex-wrap justify-center gap-3">
             <Button href="/contact" variant="light">
-              Book your car in
+              {bookLabel}
             </Button>
             {contact.phone && contact.phoneHref && <Button href={contact.phoneHref}>Call&nbsp; {contact.phone}</Button>}
           </div>
@@ -47,9 +56,10 @@ export default function Footer({ name, links, contact, socials = [], footer }: P
         <div className="grid gap-10 p-6 sm:p-[60px] md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
           <div>
             <Link href="/">
-              <Logo name={name} light />
+              <Logo name={name} light icon={logoIcon} trademark={trademark} />
             </Link>
             <p className="my-5 max-w-[380px]">{footer.blurb}</p>
+            {footer.newsletter !== false && (
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -69,6 +79,7 @@ export default function Footer({ name, links, contact, socials = [], footer }: P
                 {subscribed ? "Subscribed ✓" : "Subscribe"}
               </button>
             </form>
+            )}
           </div>
 
           <FooterCol title="Pages links">

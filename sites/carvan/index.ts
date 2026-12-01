@@ -14,6 +14,7 @@ const face = (id: string, w = 160, h = 160) => u(id, `w=${w}&h=${h}&fit=crop`);
 const carvan: Site = {
   slug: "carvan",
   name: "Carvan",
+  trademark: true,
   meta: {
     title: "Carvan — Honest repairs. Every make.",
     description: "Independent auto workshop. Fixed-price quotes, 12-month warranty, dealer-level diagnostics for every make.",

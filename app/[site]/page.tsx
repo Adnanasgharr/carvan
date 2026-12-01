@@ -28,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ site: string 
       {home.clients && <Clients data={home.clients} />}
       {home.caseStudy && <CaseStudy data={home.caseStudy} showAllWork={!!site.work?.length} />}
       {site.reviews && <Testimonials data={site.reviews} />}
-      {(site.technician || site.team?.length) && <Team technician={site.technician} team={site.team} />}
+      {(site.technician || site.team?.length) && <Team technician={site.technician} team={site.team} bookLabel={site.bookLabel} />}
       {site.pricing && <Pricing data={site.pricing} />}
       {(site.guarantee || site.quoteExample) && <Guarantee name={site.name} guarantee={site.guarantee} quote={site.quoteExample} />}
       {site.faq && <Faq data={site.faq} phone={contact.phone} phoneHref={contact.phoneHref} />}

@@ -35,11 +35,13 @@ export default async function WorkDetailPage({ params }: Props) {
     .sort((a, b) => Number(b.category === item.category) - Number(a.category === item.category))
     .slice(0, 3);
 
-  const facts = [
-    ["Issue", item.issue],
-    ["Diagnosis", item.diagnosis],
-    ["The fix", item.fix],
-  ];
+  const facts = (
+    [
+      ["Issue", item.issue],
+      ["Diagnosis", item.diagnosis],
+      ["The fix", item.fix],
+    ] as [string, string | undefined][]
+  ).filter((f): f is [string, string] => !!f[1]);
 
   return (
     <>
@@ -66,6 +68,8 @@ export default async function WorkDetailPage({ params }: Props) {
           {/* Quote vs paid */}
           <Reveal delay={0.15} className="lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-card bg-ink p-8 text-white">
+              {item.quoted && item.paid ? (
+                <>
               <div className="mono-label mb-6 text-white/60">The bill</div>
               <div className="grid grid-cols-2 gap-5 border-b border-white/10 pb-6">
                 <div>
@@ -85,6 +89,21 @@ export default async function WorkDetailPage({ params }: Props) {
                 <span className="grid size-5 place-items-center rounded-full bg-brand text-[10px] font-bold text-ink">✓</span>
                 Not a penny over the quote.
               </div>
+                </>
+              ) : (
+                <>
+                  <div className="mono-label mb-6 text-white/60">The job</div>
+                  {[["Category", item.category], ["Posted", item.when]].map(([k, v]) =>
+                    v ? (
+                      <div key={k} className="flex items-center justify-between border-b border-white/10 py-4 text-sm">
+                        <span className="text-white/60">{k}</span>
+                        <span className="font-medium">{v}</span>
+                      </div>
+                    ) : null,
+                  )}
+                  <div className="h-6" />
+                </>
+              )}
               <Button href={`/contact?service=${item.service}`} className="w-full" arrow>
                 Book a similar job
               </Button>
@@ -94,6 +113,7 @@ export default async function WorkDetailPage({ params }: Props) {
       </section>
 
       {/* Timeline */}
+      {item.timeline?.length ? (
       <section className="pb-20 lg:pb-[120px]">
         <div className="container-site">
           <Reveal className="mb-12">
@@ -114,6 +134,7 @@ export default async function WorkDetailPage({ params }: Props) {
           </Stagger>
         </div>
       </section>
+      ) : null}
 
       {/* Gallery + quote */}
       <section className="pb-20 lg:pb-[120px]">
@@ -123,6 +144,7 @@ export default async function WorkDetailPage({ params }: Props) {
               <Image src={g} alt="" fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
             </Reveal>
           ))}
+          {item.quote && (
           <Reveal delay={0.2} className="flex flex-col justify-between gap-8 rounded-card bg-brand p-8">
             <div className="h-10 font-serif text-[80px] leading-[0.6] text-ink">“</div>
             <blockquote className="text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-snug text-ink">{item.quote}</blockquote>
@@ -132,6 +154,7 @@ export default async function WorkDetailPage({ params }: Props) {
               <div className="text-sm text-gray-2">{item.car} owner</div>
             </div>
           </Reveal>
+          )}
         </div>
       </section>
 

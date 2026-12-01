@@ -10,6 +10,7 @@ export const ROOT_DOMAIN = "konvoystudio.com";
  */
 export const HOST_ALIASES: Record<string, string> = {
   "carvan-repair.vercel.app": "carvan",
+  "melbourne-caravan-repairs.vercel.app": "mcr",
 };
 
 /** Port used for local preview links (<slug>.localhost:PORT). */

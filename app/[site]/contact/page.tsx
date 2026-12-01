@@ -34,7 +34,7 @@ export default async function ContactPage({ params }: Params) {
             <Reveal delay={0.1}>
               {/* useSearchParams needs a Suspense boundary for static rendering */}
               <Suspense fallback={<div className="h-[640px] rounded-card bg-white" />}>
-                <BookingForm needs={page.needs} days={page.days} presets={presets} />
+                <BookingForm needs={page.needs} days={page.days} presets={presets} note={page.formNote} successText={page.successText} />
               </Suspense>
             </Reveal>
           </div>

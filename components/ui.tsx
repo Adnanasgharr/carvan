@@ -58,16 +58,26 @@ export function CheckList({ items, className = "" }: { items: string[]; classNam
   );
 }
 
-export function Logo({ name, light = false }: { name: string; light?: boolean }) {
+export function Logo({ name, light = false, icon = "car", trademark = false }: { name: string; light?: boolean; icon?: "car" | "caravan"; trademark?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-2 text-xl font-bold tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
-      <svg viewBox="0 0 32 20" width="30" height="20" aria-hidden="true">
-        <path d="M2 12c0-3 2-5 5-5h3l3-4h6l3 4h3c3 0 5 2 5 5v3H2z" fill="currentColor" />
-        <circle cx="9" cy="16" r="3" className="fill-brand" stroke={light ? "#111" : "currentColor"} strokeWidth="1.5" />
-        <circle cx="23" cy="16" r="3" className="fill-brand" stroke={light ? "#111" : "currentColor"} strokeWidth="1.5" />
-      </svg>
+      {icon === "caravan" ? (
+        <svg viewBox="0 0 34 20" width="32" height="20" aria-hidden="true">
+          <path d="M3 3h20c3 0 5 2 5 5v7H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor" />
+          <rect x="5" y="6" width="7" height="4" rx="1" className="fill-brand" />
+          <path d="M28 13h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="13" cy="16" r="3" className="fill-brand" stroke={light ? "#111" : "currentColor"} strokeWidth="1.5" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 32 20" width="30" height="20" aria-hidden="true">
+          <path d="M2 12c0-3 2-5 5-5h3l3-4h6l3 4h3c3 0 5 2 5 5v3H2z" fill="currentColor" />
+          <circle cx="9" cy="16" r="3" className="fill-brand" stroke={light ? "#111" : "currentColor"} strokeWidth="1.5" />
+          <circle cx="23" cy="16" r="3" className="fill-brand" stroke={light ? "#111" : "currentColor"} strokeWidth="1.5" />
+        </svg>
+      )}
       <span>
-        {name}<sup className="text-[0.55em] font-medium">®</sup>
+        {name}
+        {trademark && <sup className="text-[0.55em] font-medium">®</sup>}
       </span>
     </span>
   );

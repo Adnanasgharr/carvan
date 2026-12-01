@@ -6,9 +6,17 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button, Logo } from "./ui";
 
-type Props = { slug: string; name: string; links: { label: string; href: string }[]; phone?: string; phoneHref?: string };
+type Props = {
+  slug: string;
+  name: string;
+  links: { label: string; href: string }[];
+  phone?: string;
+  phoneHref?: string;
+  logoIcon?: "car" | "caravan";
+  trademark?: boolean;
+};
 
-export default function Nav({ slug, name, links, phone, phoneHref }: Props) {
+export default function Nav({ slug, name, links, phone, phoneHref, logoIcon, trademark }: Props) {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
@@ -37,7 +45,7 @@ export default function Nav({ slug, name, links, phone, phoneHref }: Props) {
     >
       <div className="container-full flex h-20 items-center justify-between">
         <Link href="/" aria-label={`${name} home`}>
-          <Logo name={name} />
+          <Logo name={name} icon={logoIcon} trademark={trademark} />
         </Link>
 
         <nav className="hidden gap-9 lg:flex">

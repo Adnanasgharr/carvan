@@ -26,7 +26,9 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
   );
 }
 
-export default function Team({ technician, team }: { technician?: Site["technician"]; team?: TeamMember[] }) {
+type Props = { technician?: Site["technician"]; team?: TeamMember[]; bookLabel?: string };
+
+export default function Team({ technician, team, bookLabel = "Book your car in" }: Props) {
   return (
     <section id="team" className="pb-20 lg:pb-[120px]">
       <div className="container-site">
@@ -49,7 +51,7 @@ export default function Team({ technician, team }: { technician?: Site["technici
               <div className="h-10 font-serif text-[80px] leading-[0.6] text-brand">“</div>
               <h3 className="mb-8 text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.35] text-white">{technician.quote}</h3>
               <Button href="/contact" arrow>
-                Book your car in
+                {bookLabel}
               </Button>
             </div>
           </div>

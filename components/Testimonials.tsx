@@ -39,7 +39,13 @@ export default function Testimonials({ data }: { data: NonNullable<Site["reviews
               <div className="tracking-[2px] text-brand">★★★★★</div>
               <p className="flex-1 text-lg text-ink">{t.text}</p>
               <figcaption className="flex items-center gap-3.5 border-t border-line pt-5">
-                <Image src={t.avatar} alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
+                {t.avatar ? (
+                  <Image src={t.avatar} alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
+                ) : (
+                  <span aria-hidden="true" className="grid size-12 flex-none place-items-center rounded-full bg-brand font-semibold text-ink">
+                    {t.name.trim().charAt(0).toUpperCase()}
+                  </span>
+                )}
                 <div>
                   <strong className="block font-medium text-ink">{t.name}</strong>
                   <span className="text-sm">{t.car}</span>

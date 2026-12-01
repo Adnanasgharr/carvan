@@ -28,9 +28,26 @@ export default async function SiteLayout({ children, params }: Params & { childr
   return (
     // Theme overrides (if any) are CSS variables scoped to this client's pages.
     <div className="bg-cream" style={site.theme as React.CSSProperties | undefined}>
-      <Nav slug={site.slug} name={site.name} links={links} phone={site.contact.phone} phoneHref={site.contact.phoneHref} />
+      <Nav
+        slug={site.slug}
+        name={site.name}
+        links={links}
+        phone={site.contact.phone}
+        phoneHref={site.contact.phoneHref}
+        logoIcon={site.logoIcon}
+        trademark={site.trademark}
+      />
       <main>{children}</main>
-      <Footer name={site.name} links={links} contact={site.contact} socials={site.socials} footer={site.footer} />
+      <Footer
+        name={site.name}
+        links={links}
+        contact={site.contact}
+        socials={site.socials}
+        footer={site.footer}
+        logoIcon={site.logoIcon}
+        trademark={site.trademark}
+        bookLabel={site.bookLabel ?? "Book your car in"}
+      />
     </div>
   );
 }

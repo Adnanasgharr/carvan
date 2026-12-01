@@ -28,9 +28,12 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 /** presets: service slug (from ?service=) → which "What does it need?" chip to pre-select */
-type Props = { needs: string[]; days: string[]; presets: Record<string, string> };
+type Props = { needs: string[]; days: string[]; presets: Record<string, string>; note?: string; successText?: string };
 
-export default function BookingForm({ needs: needOptions, days, presets }: Props) {
+const DEFAULT_NOTE = "No deposit · free inspection & quote first · we confirm by phone";
+const DEFAULT_SUCCESS = "Thanks — a mechanic will call you shortly to confirm a time and talk through the free inspection.";
+
+export default function BookingForm({ needs: needOptions, days, presets, note = DEFAULT_NOTE, successText = DEFAULT_SUCCESS }: Props) {
   const params = useSearchParams();
   const preset = presets[params.get("service") ?? ""];
   const [needs, setNeeds] = useState<string[]>(preset ? [preset] : []);
@@ -64,7 +67,7 @@ export default function BookingForm({ needs: needOptions, days, presets }: Props
                 />
               </motion.svg>
               <h2 className="text-3xl">Booking request sent.</h2>
-              <p className="max-w-sm">Thanks — a mechanic will call you shortly to confirm a time and talk through the free inspection.</p>
+              <p className="max-w-sm">{successText}</p>
               <button
                 onClick={() => {
                   setSent(false);
@@ -140,7 +143,7 @@ export default function BookingForm({ needs: needOptions, days, presets }: Props
             </label>
 
             <div className="flex flex-col items-start gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="mono-label text-gray-3">No deposit · free inspection &amp; quote first · we confirm by phone</p>
+              {note ? <p className="mono-label text-gray-3">{note}</p> : <span />}
               <motion.button
                 type="submit"
                 whileHover={{ y: -2 }}

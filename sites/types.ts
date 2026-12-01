@@ -29,13 +29,17 @@ export type Service = {
   bookingLabel?: string;
 };
 
-export type Review = { text: string; name: string; car: string; avatar: string };
+/** `car` = the line under the name (vehicle, or the review source). No `avatar` → initials bubble. */
+export type Review = { text: string; name: string; car: string; avatar?: string };
 export type TeamMember = { name: string; role: string; image: string };
 
+/** Optional fields hide their UI (no quoted/paid → no bill box, no timeline → no timeline, no quote → no quote card). */
 export type Job = {
   slug: string;
-  car: string;
-  year: number;
+  car?: string;
+  year?: number;
+  /** Shown instead of car · year when there is no car, e.g. "Feb 2017" */
+  when?: string;
   title: string;
   category: string;
   /** Service slug, used to pre-fill the booking form */
@@ -44,14 +48,14 @@ export type Job = {
   gallery: string[];
   summary: string;
   issue: string;
-  diagnosis: string;
+  diagnosis?: string;
   fix: string;
-  time: string;
-  quoted: string;
-  paid: string;
-  timeline: { time: string; title: string; text: string }[];
-  quote: string;
-  customer: string;
+  time?: string;
+  quoted?: string;
+  paid?: string;
+  timeline?: { time: string; title: string; text: string }[];
+  quote?: string;
+  customer?: string;
   /** Shown as a wide card on /work */
   featured?: boolean;
 };
@@ -59,6 +63,12 @@ export type Job = {
 export type Site = {
   slug: string;
   name: string;
+  /** Logo icon next to the name. Default "car". */
+  logoIcon?: "car" | "caravan";
+  /** Show ® after the name — only if the client really has a registered trademark. */
+  trademark?: boolean;
+  /** Main booking button text. Default "Book your car in". */
+  bookLabel?: string;
   meta: { title: string; description: string };
   /** Optional CSS variable overrides, e.g. { "--color-brand": "#1e88e5" }. Omit to use the defaults in globals.css. */
   theme?: Record<`--color-${string}`, string>;
@@ -135,7 +145,8 @@ export type Site = {
   };
   faq?: Heading & { cta: { title: string; text: string }; items: { q: string; a: string }[] };
 
-  footer: { ctaImage: string; ctaLabel: string; ctaTitle: string; blurb: string };
+  /** newsletter: false hides the footer signup (only show it if the client really sends one). */
+  footer: { ctaImage: string; ctaLabel: string; ctaTitle: string; blurb: string; newsletter?: boolean };
 
   pages: {
     services: { hero: PageHeroContent; description: string };
@@ -158,6 +169,10 @@ export type Site = {
       days: string[];
       talkText: string;
       replyNote: string;
+      /** Line under the booking form. "" hides it. Default is Carvan's sample text — never use it for a real client. */
+      formNote?: string;
+      /** Message after the form is sent. */
+      successText?: string;
     };
   };
 

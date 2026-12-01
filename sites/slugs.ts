@@ -2,7 +2,7 @@
  * Every client slug. Kept separate from the registry so proxy.ts stays tiny
  * (it only needs the names, not the content). Add the new slug here AND in registry.ts.
  */
-export const siteSlugs = ["carvan"] as const;
+export const siteSlugs = ["carvan", "mcr"] as const;
 
 export type SiteSlug = (typeof siteSlugs)[number];
 

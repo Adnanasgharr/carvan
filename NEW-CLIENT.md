@@ -164,3 +164,4 @@ Re-check the main flaw live first. Then write, per client in `PITCH-EMAILS.md`:
 
 | Slug | Business | Notes (sources, choices, caveats) | Status |
 |---|---|---|---|
+| mcr | Melbourne Caravan Repairs (Brett, Carrum Downs VIC) | FB photos 2015–17, Google+FB reviews word for word, no owner photo; see PITCHES.md | Pushed 2026-12-01, pitch not written yet |

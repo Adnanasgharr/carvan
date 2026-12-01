@@ -2,10 +2,12 @@ import { notFound } from "next/navigation";
 import type { Site } from "./types";
 import { isSiteSlug, type SiteSlug } from "./slugs";
 import carvan from "./carvan";
+import mcr from "./mcr";
 
 /** slug → config. TypeScript fails the build if a slug in slugs.ts has no config here. */
 export const sites: Record<SiteSlug, Site> = {
   carvan,
+  mcr,
 };
 
 export function getSite(slug: string): Site | undefined {

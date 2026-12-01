@@ -22,10 +22,11 @@ export default function WorkCard({ item, large = false }: { item: Job; large?: b
       </div>
       <div className="flex flex-1 flex-col gap-2 p-6">
         <div className="mono-label text-gray-3">
-          {item.car} · {item.year}
+          {item.car ? `${item.car} · ${item.year}` : item.when}
         </div>
         <h3 className={large ? "text-[clamp(1.5rem,2.4vw,2.25rem)]" : "text-[22px]"}>{item.title}</h3>
         {large && <p className="max-w-xl">{item.summary}</p>}
+        {(item.time || item.paid) && (
         <div className="mt-auto flex items-center gap-5 border-t border-line pt-4 text-sm">
           <span>
             <span className="text-gray-4">Time </span>
@@ -35,8 +36,11 @@ export default function WorkCard({ item, large = false }: { item: Job; large?: b
             <span className="text-gray-4">Paid </span>
             <strong className="font-medium text-ink">{item.paid}</strong>
           </span>
-          <span className="ml-auto rounded-full bg-[#e8f7e5] px-2.5 py-1 text-xs font-medium text-[#24632a]">= quote</span>
+          {item.quoted && item.quoted === item.paid && (
+            <span className="ml-auto rounded-full bg-[#e8f7e5] px-2.5 py-1 text-xs font-medium text-[#24632a]">= quote</span>
+          )}
         </div>
+        )}
       </div>
     </Link>
   );

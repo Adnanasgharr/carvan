@@ -14,12 +14,15 @@ export default function WorkHero({ item }: { item: Job }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
 
-  const stats = [
-    ["Car", `${item.car} · ${item.year}`],
-    ["Category", item.category],
-    ["Repair time", item.time],
-    ["Final bill", item.paid],
-  ];
+  const stats = (
+    [
+      ["Car", item.car && `${item.car} · ${item.year}`],
+      ["When", !item.car && item.when],
+      ["Category", item.category],
+      ["Repair time", item.time],
+      ["Final bill", item.paid],
+    ] as [string, string | false | undefined][]
+  ).filter((s): s is [string, string] => !!s[1]);
 
   return (
     <section className="pt-8 lg:pt-12">
@@ -46,7 +49,13 @@ export default function WorkHero({ item }: { item: Job }) {
             transition={{ duration: 0.8, ease, delay: 0.35 }}
             className="text-lg lg:pb-2"
           >
-            “{item.quote}” <span className="text-ink">— {item.customer}</span>
+            {item.quote ? (
+              <>
+                “{item.quote}” <span className="text-ink">— {item.customer}</span>
+              </>
+            ) : (
+              item.summary
+            )}
           </motion.p>
         </div>
       </div>
@@ -63,7 +72,7 @@ export default function WorkHero({ item }: { item: Job }) {
             <Image src={item.image} alt={`${item.car} — ${item.title}`} fill priority sizes="100vw" className="object-cover" />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 grid grid-cols-2 gap-px bg-white/10 backdrop-blur-md md:grid-cols-4">
+          <div className={`absolute inset-x-0 bottom-0 grid grid-cols-2 gap-px bg-white/10 backdrop-blur-md ${stats.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
             {stats.map(([k, v], i) => (
               <motion.div
                 key={k}
