@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*
+
+# Old static version (kept locally, not tracked)
+legacy-static/
+
+# Private pitch notes
+PITCHES.md
+PITCH-EMAILS.md
