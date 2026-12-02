@@ -48,41 +48,41 @@ const carvan: Site = {
 
   services: [
     {
-      slug: "servicing-mot", icon: "⚙", title: "Servicing & MOT", image: u("1487754180451-c456f719a1fc"),
+      slug: "servicing-mot", icon: "wrench", title: "Servicing & MOT", image: u("1487754180451-c456f719a1fc"),
       text: "Manufacturer schedule servicing and Class 4 MOT testing for every make, logged and stamped to protect your warranty and resale value. Same-day for most cars.",
       bullets: ["Interim, full & major service options", "Free MOT retest within 10 days", "Digital service record, emailed to you"],
       card: { text: "Manufacturer schedule servicing and MOT testing for every make logged and stamped.", image: u("1487754180451-c456f719a1fc", "w=900&q=75") },
       bookingLabel: "Service & MOT",
     },
     {
-      slug: "brakes-suspension", icon: "◎", title: "Brakes & Suspension", image: u("1486262715619-67b85e0b08d3"),
+      slug: "brakes-suspension", icon: "disc", title: "Brakes & Suspension", image: u("1486262715619-67b85e0b08d3"),
       text: "Pads, discs, calipers, shocks, springs and steering inspected free, quoted upfront, and fitted with genuine or OE quality parts that last.",
       bullets: ["Free brake & suspension health check", "Pads & discs replaced same day", "Road-tested before you collect"],
       card: { text: "Pads, discs, shocks and steering inspected free, quoted upfront, fixed to last.", image: u("1486262715619-67b85e0b08d3", "w=900&q=75") },
       bookingLabel: "Brakes",
     },
     {
-      slug: "tires-alignment", icon: "◉", title: "Tires & Alignment", image: u("1613214149922-f1809c99b414"),
+      slug: "tires-alignment", icon: "circle-dot", title: "Tires & Alignment", image: u("1613214149922-f1809c99b414"),
       text: "Supply, fit, balance and four-wheel alignment. All major tire brands, competitive pricing, professional installation, and trusted service.",
       bullets: ["All brands, from budget to premium", "Four-wheel laser alignment", "Free puncture repair assessment"],
       card: { text: "Supply, fit, balance and four-wheel alignment all brands, fair prices.", image: u("1613214149922-f1809c99b414", "w=900&q=75") },
       bookingLabel: "Tires",
     },
     {
-      slug: "diagnostics-electrical", icon: "ϟ", title: "Diagnostics & Electrical", image: u("1625047509248-ec889cbff17f"),
+      slug: "diagnostics-electrical", icon: "search-check", title: "Diagnostics & Electrical", image: u("1625047509248-ec889cbff17f"),
       text: "Dealer-level diagnostic equipment to find the fault others miss, warning lights, sensors, wiring, batteries, ECU issues, explained in plain English.",
       bullets: ["Full fault-code scan & written report", "Diagnostic fee redeemable against repair", "No jargon, we explain what it means"],
       card: { text: "Dealer-level diagnostic kit to find the fault others miss warning lights, sensors, wiring.", image: u("1625047509248-ec889cbff17f", "w=900&q=75") },
       bookingLabel: "Diagnostics",
     },
     {
-      slug: "air-con-cooling", icon: "❄", title: "Air-Con & Cooling", image: u("1449965408869-eaa3f722e40d"),
+      slug: "air-con-cooling", icon: "snowflake", title: "Air-Con & Cooling", image: u("1449965408869-eaa3f722e40d"),
       text: "Re-gas, leak detection and full cooling-system repairs for both R134a and the newer R1234yf systems so you stay cool in summer and demist fast in winter.",
       bullets: ["R134a & R1234yf systems", "Leak detection & performance test", "Anti-bacterial cabin treatment"],
       bookingLabel: "Air-Con",
     },
     {
-      slug: "engine-transmission", icon: "⛭", title: "Engine & Transmission", image: u("1615906655593-ad0386982a0f"),
+      slug: "engine-transmission", icon: "cog", title: "Engine & Transmission", image: u("1615906655593-ad0386982a0f"),
       text: "Timing belts, cambelts, clutches, water pumps and other major repairs done right the first time, with a clear quote and timeline before we start.",
       bullets: ["Cambelt & clutch replacement", "Clear timeline before work begins", "Courtesy car available on request"],
       bookingLabel: "Engine",
@@ -140,9 +140,9 @@ const carvan: Site = {
     label: "Why choose us",
     title: "From fixed-price quotes to industry-leading diagnostics, every service is designed to give you complete confidence in your vehicle and the team working on it.",
     items: [
-      { icon: "🏷", title: "Fixed-price quotes", text: "The price we quote is the price you pay. If we spot something else, we ask first." },
-      { icon: "📅", title: "12-month warranty", text: "Every repair is guaranteed for 12 months or 12,000 miles, parts and labor." },
-      { icon: "🛡", title: "Dealer-level kit", text: "Manufacturer-grade diagnostics without the manufacturer-grade bill or the wait." },
+      { icon: "tag", title: "Fixed-price quotes", text: "The price we quote is the price you pay. If we spot something else, we ask first." },
+      { icon: "calendar", title: "12-month warranty", text: "Every repair is guaranteed for 12 months or 12,000 miles, parts and labor." },
+      { icon: "shield-check", title: "Dealer-level kit", text: "Manufacturer-grade diagnostics without the manufacturer-grade bill or the wait." },
     ],
   },
 

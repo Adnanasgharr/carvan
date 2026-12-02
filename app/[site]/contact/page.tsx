@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import BookingForm from "@/components/BookingForm";
@@ -101,7 +102,7 @@ export default async function ContactPage({ params }: Params) {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-medium text-ink transition hover:-translate-y-0.5"
               >
-                Get directions <span className="transition-transform group-hover:translate-x-1">↗</span>
+                Get directions <ArrowUpRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
               </a>
               )}
             </StaggerItem>

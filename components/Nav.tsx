@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -18,32 +18,20 @@ type Props = {
 
 export default function Nav({ slug, name, links, phone, phoneHref, logoIcon, trademark }: Props) {
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const { scrollY } = useScroll();
   const rawPath = usePathname();
   // Works on <slug>.localhost/... (rewritten) and on /<slug>/... (direct)
   const pathname = rawPath === `/${slug}` ? "/" : rawPath.startsWith(`/${slug}/`) ? rawPath.slice(slug.length + 1) : rawPath;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
-  // Close the mobile menu and reveal the bar whenever the route changes
+  // Close the mobile menu whenever the route changes
   useEffect(() => {
     setOpen(false);
-    setHidden(false);
   }, [pathname]);
 
-  // Hide the bar when scrolling down, show it again when scrolling up
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 200 && !open);
-  });
-
   return (
-    <motion.header
-      animate={{ y: hidden ? "-100%" : "0%" }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className="sticky top-0 z-50 bg-cream/85 backdrop-blur-md"
-    >
-      <div className="container-full flex h-20 items-center justify-between">
+    // Original: transparent navbar, 20px vertical padding, not sticky
+    <header className="relative z-50 py-5">
+      <div className="container-full flex h-11 items-center justify-between">
         <Link href="/" aria-label={`${name} home`}>
           <Logo name={name} icon={logoIcon} trademark={trademark} />
         </Link>
@@ -54,14 +42,11 @@ export default function Nav({ slug, name, links, phone, phoneHref, logoIcon, tra
               key={l.label}
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              className="group relative py-1 font-medium text-ink"
+              className={`text-[17px] text-ink underline-offset-4 transition-[text-decoration-color] duration-300 hover:underline hover:decoration-ink ${
+                isActive(l.href) ? "underline decoration-ink" : "decoration-transparent"
+              }`}
             >
               {l.label}
-              {isActive(l.href) ? (
-                <motion.span layoutId="nav-underline" className="absolute bottom-0 left-0 h-px w-full bg-current" />
-              ) : (
-                <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 group-hover:scale-x-100" />
-              )}
             </Link>
           ))}
         </nav>
@@ -92,7 +77,7 @@ export default function Nav({ slug, name, links, phone, phoneHref, logoIcon, tra
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-            className="overflow-hidden border-b border-line lg:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-b border-line bg-cream lg:hidden"
           >
             <div className="container-full flex flex-col pb-5">
               {links.map((l, i) => (
@@ -122,6 +107,6 @@ export default function Nav({ slug, name, links, phone, phoneHref, logoIcon, tra
           </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

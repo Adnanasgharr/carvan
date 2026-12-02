@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -167,7 +168,7 @@ export default async function WorkDetailPage({ params }: Props) {
               <h2 className="h-display">Other recent jobs.</h2>
             </div>
             <Link href="/work" className="group inline-flex items-center gap-2 font-medium text-ink">
-              All case studies <span className="transition-transform group-hover:translate-x-1">→</span>
+              All case studies <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </Reveal>
           <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

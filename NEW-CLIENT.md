@@ -13,7 +13,7 @@ The website template already exists. This playbook is the workflow for turning a
 1. Read the project: `CLAUDE.md`, `package.json`, the folder structure, and how content is stored.
 2. Check the project can serve **many clients from one codebase**:
    - each client's content in its own config file (e.g. `src/sites/<slug>/index.ts`), typed by one `Site` type;
-   - a registry of slugs, and a hostname → client rewrite (`<slug>.<domain>`, `<slug>.localhost:3124`);
+   - a registry of slugs, and a hostname → client rewrite (`<slug>.<domain>`, `<slug>.localhost:3000`);
    - images per client in `public/clients/<slug>/`;
    - optional fields hide their UI when empty (no phone → no call button; no reviews → no reviews section);
    - `noindex` for pitch sites.
@@ -42,7 +42,7 @@ The website template already exists. This playbook is the workflow for turning a
 - **Ask before executing.** Reply with a plan first, even for small things like scripts or doc edits.
 - **Never change a client's text, colours, images or layout unless I ask.** Don't touch other clients
   when building a new one.
-- **Commit and push only when I say so.** Always finish a build with `http://<slug>.localhost:3124/`
+- **Commit and push only when I say so.** Always finish a build with `http://<slug>.localhost:3000/`
   and keep the server running.
 - **Never state a flaw you haven't seen in a real browser.** Images that didn't load look like "empty"
   sections. Re-check flaws on the day you write the pitch.
@@ -119,7 +119,7 @@ inactive accounts), and the pitch hook. Then wait.
    test on the site background.
 5. Journal/blog (if the template has one): 4 original sample posts using only facts from their
    own material. Note in PITCHES.md that they're samples.
-6. `npm run build` must pass. Start the server with `npx next start -p 3124` (stop whatever is on that port first).
+6. `npm run build` must pass. Start the server with `npx next start -p 3000` (stop whatever is on that port first).
 
 ---
 
@@ -139,10 +139,8 @@ inactive accounts), and the pitch hook. Then wait.
 - One commit per client: `Add <Business> client (<owner>, <city>)`. If images are large, push one commit
   per image folder with `[skip deploy]` in the message, and only the final code commit deploys.
 - Update the log to "Pushed <date>, pitch not written yet".
-- Before pushing: pick a free `<name>.vercel.app` (check it returns `DEPLOYMENT_NOT_FOUND`) and add it to
-  `HOST_ALIASES` in `sites/settings.ts`.
-- Remind me: in Vercel → this project → Settings → Domains add `<name>.vercel.app` and `<slug>.konvoystudio.com`,
-  then add the DNS record Vercel shows for `<slug>` at the konvoystudio.com DNS provider.
+- Remind me: in Vercel → this project → Settings → Domains add `<slug>.konvoystudio.com`, then add the DNS
+  record Vercel shows for `<slug>` at the konvoystudio.com DNS provider. No separate `*.vercel.app` domain.
 
 ---
 
@@ -165,3 +163,4 @@ Re-check the main flaw live first. Then write, per client in `PITCH-EMAILS.md`:
 | Slug | Business | Notes (sources, choices, caveats) | Status |
 |---|---|---|---|
 | mcr | Melbourne Caravan Repairs (Brett, Carrum Downs VIC) | FB photos 2015–17, Google+FB reviews word for word, no owner photo; see PITCHES.md | Pushed 2026-12-01, pitch not written yet |
+| pmcs | Perth Mobile Caravan Service & Repair (Jamie, Baldivis WA) | FB photos 2020–23, Google+FB reviews word for word, owner photo = likely Jamie (confirm); see PITCHES.md | Pushed 2026-12-02, pitch not written yet |

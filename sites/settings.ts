@@ -5,13 +5,10 @@
 export const ROOT_DOMAIN = "konvoystudio.com";
 
 /**
- * Extra hostnames → client slug. Used for free Vercel aliases, because <slug>.vercel.app is often
- * already taken by someone else. Add the same hostname in Vercel → Settings → Domains.
+ * Optional extra hostnames → client slug. Normally empty: each client lives only at
+ * <slug>.konvoystudio.com (added in Vercel → Settings → Domains after the push).
  */
-export const HOST_ALIASES: Record<string, string> = {
-  "carvan-repair.vercel.app": "carvan",
-  "melbourne-caravan-repairs.vercel.app": "mcr",
-};
+export const HOST_ALIASES: Record<string, string> = {};
 
 /** Port used for local preview links (<slug>.localhost:PORT). */
-export const LOCAL_PORT = 3124;
+export const LOCAL_PORT = 3000;

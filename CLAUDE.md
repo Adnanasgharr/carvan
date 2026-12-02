@@ -3,11 +3,10 @@
 # Carvan — multi-client pitch sites
 
 One Next.js codebase (one Vercel project) that serves a concept website per client. Each client is reachable at:
-- `<slug>.localhost:3124` — local
-- `<name>.vercel.app` — free Vercel alias, listed in `HOST_ALIASES` (`sites/settings.ts`)
-- `<slug>.konvoystudio.com` — live subdomain (`ROOT_DOMAIN`)
+- `<slug>.localhost:3000` — local
+- `<slug>.konvoystudio.com` — live (`ROOT_DOMAIN`), added in Vercel → Settings → Domains after the push.
 
-Both public hostnames must also be added in Vercel → Settings → Domains. The project's own URL
+No separate `*.vercel.app` alias per client (`HOST_ALIASES` stays empty). The project's own URL
 (`carvan-sooty.vercel.app`) and the bare root domain show a 404 on purpose; the client list is local-only.
 `carvan` is the template/demo client: all of its content is sample data with Unsplash placeholder photos.
 
@@ -18,10 +17,10 @@ Both public hostnames must also be added in Vercel → Settings → Domains. The
 - `next/image`; remote images only from `images.unsplash.com` (`next.config.ts`)
 
 ## Commands
-- `npx next dev -p 3124` — dev server → http://carvan.localhost:3124/
+- `npx next dev -p 3000` — dev server → http://carvan.localhost:3000/
 - `npm run build` — must pass before showing anything
-- `npx next start -p 3124` — production preview (stop whatever is on 3124 first; your `interior` project also uses 3124, and 3123 belongs to another project — never kill those without asking)
-- Bare http://localhost:3124/ lists all clients.
+- `npx next start -p 3000` — production preview (stop whatever is on 3000 first; your `interior` project also uses 3000, and 3123 belongs to another project — never kill those without asking)
+- Bare http://localhost:3000/ lists all clients.
 
 ## Structure
 ```
@@ -29,7 +28,7 @@ proxy.ts               hostname → client rewrite (alias / <slug>.<ROOT_DOMAIN>
 sites/types.ts         the Site type every client config must satisfy
 sites/slugs.ts         list of client slugs (proxy reads only this)
 sites/registry.ts      slug → config, navLinks(), siteFromParams()
-sites/settings.ts      ROOT_DOMAIN, HOST_ALIASES (free *.vercel.app names → slug), LOCAL_PORT
+sites/settings.ts      ROOT_DOMAIN (konvoystudio.com), HOST_ALIASES (normally empty), LOCAL_PORT
 sites/<slug>/index.ts  ALL of a client's content (+ work.ts for case studies)
 public/clients/<slug>/ that client's images
 app/layout.tsx         html/body, fonts, noindex for everything
@@ -64,9 +63,8 @@ Optional fields hide their UI when missing: no phone → no call buttons; no `re
 1. Copy `sites/carvan/` → `sites/<slug>/`, replace content; start the file with a sources/caveats comment.
 2. Add the slug to `sites/slugs.ts` and `sites/registry.ts` (the build fails if one is missing).
 3. Images in `public/clients/<slug>/…`, referenced as `/clients/<slug>/…`.
-4. `npm run build`, then check `http://<slug>.localhost:3124/`.
-5. Shipping: pick a free `<name>.vercel.app` (`curl -sI` shows `X-Vercel-Error: DEPLOYMENT_NOT_FOUND`; `<slug>.vercel.app`
-   is often taken), add it to `HOST_ALIASES`, then in Vercel → Domains add it plus `<slug>.konvoystudio.com` (+ DNS record).
+4. `npm run build`, then check `http://<slug>.localhost:3000/`.
+5. Shipping: after the push, add `<slug>.konvoystudio.com` in Vercel → Domains (+ the DNS record Vercel shows).
 
 ## Rules
 - Follow the standing rules in NEW-CLIENT.md §2: plan first and wait for "go"; never commit/push unless told;

@@ -2,40 +2,36 @@ import type { Site } from "@/sites/types";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 import { PreTitle } from "./ui";
 
+/** Original: left-aligned eyebrow + heading, then a ruled list (mono header, badge pills, prices on the right). */
 export default function Pricing({ data }: { data: NonNullable<Site["pricing"]> }) {
   return (
     <section id="pricing" className="pb-20 lg:pb-[120px]">
       <div className="container-medium">
-        <Reveal className="mb-12 flex flex-col items-center text-center">
+        <Reveal className="mb-14">
           <PreTitle>{data.label}</PreTitle>
-          <h2 className="h-display">{data.title}</h2>
+          <h2 className="h-display max-w-[560px]">{data.title}</h2>
         </Reveal>
 
-        <Reveal className="rounded-card bg-white px-5 py-1.5 sm:px-10 sm:py-2.5">
-          <div className="flex justify-between border-b border-ink py-5 text-sm">
+        <Reveal>
+          <div className="flex justify-between border-b border-line pb-6 font-mono text-sm text-gray-3">
             <span>Service</span>
             <span>Price</span>
           </div>
           <Stagger>
             {data.items.map((p) => (
-              <StaggerItem
-                key={p.title}
-                className="flex flex-col items-start justify-between gap-2.5 border-b border-line py-7 transition-[padding] duration-300 last:border-b-0 hover:pl-2.5 sm:flex-row sm:items-center sm:gap-8"
-              >
-                <div>
-                  <h3 className="mb-1.5 flex flex-wrap items-center gap-3 text-[22px]">
-                    {p.title}
-                    {p.badge && (
-                      <em
-                        className={`mono-label rounded-full px-2.5 py-1 not-italic text-[11px] text-ink ${p.badge.tone === "yellow" ? "bg-brand" : "bg-sky"}`}
-                      >
-                        {p.badge.label}
-                      </em>
-                    )}
-                  </h3>
+              <StaggerItem key={p.title} className="flex flex-col gap-3 border-b border-line py-6 sm:flex-row sm:items-center sm:gap-8">
+                <div className="flex-1">
+                  <h3 className="mb-1.5 text-[22px]">{p.title}</h3>
                   <p>{p.text}</p>
                 </div>
-                <div className="whitespace-nowrap text-2xl font-medium text-ink">{p.price}</div>
+                {p.badge && (
+                  <span
+                    className={`w-fit rounded-full px-4 py-1.5 font-mono text-xs text-ink ${p.badge.tone === "yellow" ? "bg-brand/25" : "bg-sky/25"}`}
+                  >
+                    {p.badge.label}
+                  </span>
+                )}
+                <div className="whitespace-nowrap text-lg font-medium text-ink sm:w-32 sm:text-right">{p.price}</div>
               </StaggerItem>
             ))}
           </Stagger>

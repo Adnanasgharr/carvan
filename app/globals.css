@@ -42,3 +42,17 @@
 @utility mono-label {
   @apply font-mono text-xs uppercase tracking-[0.05em];
 }
+
+/* Marquee — the original loops each strip over 100s, linear, and pauses while hovered */
+@keyframes marquee-x {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-x linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}

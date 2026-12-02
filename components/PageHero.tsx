@@ -1,9 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { ease } from "./motion";
+import { LoadReveal } from "./motion";
 import { Button, PreTitle } from "./ui";
 
 type Props = {
@@ -14,62 +10,29 @@ type Props = {
   cta?: { label: string; href: string };
 };
 
-/** Full-bleed rounded image header used on inner pages. */
+/** Original inner-page hero: rounded photo, left-to-right dark gradient, title bottom-left, text + button bottom-right. */
 export default function PageHero({ image, label, title, text, cta }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
-  const words = title.split(" ");
-
   return (
     <section className="container-full">
-      <div ref={ref} className="relative flex min-h-[min(72vh,720px)] items-end overflow-hidden rounded-card p-5 sm:p-10 lg:p-[60px]">
-        <motion.div
-          style={{ y: imgY }}
-          initial={{ scale: 1.15 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.2, ease }}
-          className="absolute inset-0 -top-[10%] h-[120%]"
-        >
-          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/30 to-black/75" />
+      <div className="relative overflow-hidden rounded-card bg-ink">
+        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(270deg,transparent_45%,#000)] opacity-70" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
 
-        <motion.div style={{ y: contentY }} className="relative z-10 grid w-full items-end gap-8 pt-28 lg:grid-cols-[1.4fr_1fr]">
+        <div className="relative z-10 grid items-end gap-10 px-5 pb-10 pt-56 sm:px-10 lg:grid-cols-[2fr_1.1fr] lg:gap-[70px] lg:px-20 lg:pb-[50px] lg:pt-[330px]">
           <div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
+            <LoadReveal i={0}>
               <PreTitle tone="light">{label}</PreTitle>
-            </motion.div>
-            <h1 className="text-[clamp(2.6rem,7vw,6.25rem)] font-semibold leading-[0.95] text-white">
-              {words.map((w, i) => (
-                <span key={i} className="mr-[0.22em] inline-block overflow-hidden pb-1 align-bottom last:mr-0">
-                  <motion.span
-                    className="inline-block"
-                    initial={{ y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.9, ease, delay: 0.3 + i * 0.07 }}
-                  >
-                    {w}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
+            </LoadReveal>
+            <LoadReveal i={1}>
+              <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.5vw,5.75rem)] font-semibold leading-[1.02] text-white">{title}</h1>
+            </LoadReveal>
           </div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.6 }}
-            className="grid justify-items-start gap-6 lg:pb-2"
-          >
+          <LoadReveal i={2} className="grid justify-items-start gap-8 lg:pb-5">
             <p className="max-w-md text-lg text-white/80">{text}</p>
-            {cta && (
-              <Button href={cta.href} arrow>
-                {cta.label}
-              </Button>
-            )}
-          </motion.div>
-        </motion.div>
+            {cta && <Button href={cta.href}>{cta.label}</Button>}
+          </LoadReveal>
+        </div>
       </div>
     </section>
   );

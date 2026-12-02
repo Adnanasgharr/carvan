@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
 import { getSite, navLinks, siteFromParams } from "@/sites/registry";
 import { siteSlugs } from "@/sites/slugs";
 
@@ -28,6 +29,7 @@ export default async function SiteLayout({ children, params }: Params & { childr
   return (
     // Theme overrides (if any) are CSS variables scoped to this client's pages.
     <div className="bg-cream" style={site.theme as React.CSSProperties | undefined}>
+      <SmoothScroll />
       <Nav
         slug={site.slug}
         name={site.name}

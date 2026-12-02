@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Job } from "@/sites/types";
@@ -17,12 +18,12 @@ export default function WorkCard({ item, large = false }: { item: Job; large?: b
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         <span className="mono-label absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-ink backdrop-blur">{item.category}</span>
         <span className="absolute bottom-4 right-4 grid size-12 translate-y-3 place-items-center rounded-full bg-brand text-lg text-ink opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-          <span className="-rotate-45 transition-transform duration-500 group-hover:rotate-0">→</span>
+          <ArrowUpRight className="size-5" strokeWidth={1.75} aria-hidden="true" />
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-6">
         <div className="mono-label text-gray-3">
-          {item.car ? `${item.car} · ${item.year}` : item.when}
+          {[item.car, item.year ?? item.when].filter(Boolean).join(" · ")}
         </div>
         <h3 className={large ? "text-[clamp(1.5rem,2.4vw,2.25rem)]" : "text-[22px]"}>{item.title}</h3>
         {large && <p className="max-w-xl">{item.summary}</p>}

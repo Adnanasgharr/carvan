@@ -82,14 +82,14 @@ const mcr: Site = {
     },
     {
       slug: "off-grid-power", icon: "battery-charging", title: "Off-Grid Power & Solar", image: m("solar"),
-      text: "Melbourne Caravan Repairs are specialists in off-grid preparations. From large scale off-grid power systems and lithium installations to solar panel installations and caravan electrics.",
+      text: "We're specialists in off-grid preparations. From large scale off-grid power systems and lithium installations to solar panel installations and caravan electrics.",
       bullets: ["Off-grid lithium installations", "Solar panel installations", "Caravan electrics"],
       card: { text: "From large scale off-grid power systems to solar panel installations and caravan electrics.", image: m("batteries") },
       bookingLabel: "Off-grid & solar",
     },
     {
       slug: "servicing", icon: "wrench", title: "Servicing", image: m("servicing"),
-      text: "Melbourne Caravan Repairs can service your caravan, pop top or camper trailer — whether it be a pre-holiday trip service or just the brakes and bearings.",
+      text: "We can service your caravan, pop top or camper trailer — whether it be a pre-holiday trip service or just the brakes and bearings.",
       bullets: ["Pre-holiday trip servicing", "Brakes and bearings", "Suspension"],
       bookingLabel: "Servicing",
     },
@@ -114,7 +114,7 @@ const mcr: Site = {
     },
     {
       slug: "sky-deck", icon: "caravan", title: "Sky-Deck Vehicle Veranda", image: m("skydeck"),
-      text: "The Sky-Deck™ is a patent-protected Australian invention, created here at Melbourne Caravan Repairs: a self-supporting RV veranda that easily erects in less than 60 seconds, with over 3.5 sq/m of elevated, hand-railed deck at your disposal.",
+      text: "The Sky-Deck™ is a patent-protected Australian invention, created here in our own workshop: a self-supporting RV veranda that easily erects in less than 60 seconds, with over 3.5 sq/m of elevated, hand-railed deck at your disposal.",
       bullets: ["Designed and made by MCR", "Erects in less than 60 seconds", "Over 3.5 sq/m of deck space"],
       bookingLabel: "Sky-Deck",
     },
@@ -162,7 +162,7 @@ const mcr: Site = {
 
   reviews: {
     label: "Customer reviews",
-    titleLines: ["What customers say", "about Brett."],
+    titleLines: ["Don't just take", "our word for it."],
     rating: "4.9",
     countLabel: "92 Google reviews",
     items: [
@@ -182,7 +182,7 @@ const mcr: Site = {
   },
 
   technician: {
-    label: "Meet the owner",
+    label: "G'day — I'm Brett, the owner",
     name: "Brett",
     role: "Owner · Melbourne Caravan Repairs",
     image: m("workshop"),
@@ -237,7 +237,7 @@ const mcr: Site = {
       people: {
         label: "Innovators",
         title: "Birthplace of the Sky-Deck.",
-        text: "The Sky-Deck™ Vehicle Veranda is a patent-protected Australian invention, made by Melbourne Caravan Repairs — wholly Australian developed and made using the best components from the yachting, body making and RV industries.",
+        text: "The Sky-Deck™ Vehicle Veranda is a patent-protected Australian invention we designed and make ourselves — wholly Australian developed and made using the best components from the yachting, body making and RV industries.",
         bullets: ["Erects in less than 60 seconds", "Over 3.5 sq/m of elevated, hand-railed deck", "Fully patent protected"],
         image: m("skydeck"),
         imageAlt: "A caravan with the Sky-Deck veranda deployed",

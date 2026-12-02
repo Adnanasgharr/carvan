@@ -7,7 +7,7 @@ import { ease } from "./motion";
 
 
 const field =
-  "w-full rounded-lg border border-line bg-cream px-3.5 py-3 text-[15px] text-ink outline-none transition placeholder:text-gray-4 focus:border-ink focus:bg-white";
+  "w-full rounded-[22px] border border-line bg-white px-5 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-gray-4 focus:border-ink";
 const labelCls = "grid gap-1.5 text-sm font-medium text-ink";
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -144,14 +144,13 @@ export default function BookingForm({ needs: needOptions, days, presets, note = 
 
             <div className="flex flex-col items-start gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
               {note ? <p className="mono-label text-gray-3">{note}</p> : <span />}
-              <motion.button
+              <button
                 type="submit"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="whitespace-nowrap rounded-full bg-brand px-7 py-3.5 text-[15px] font-medium text-ink transition-colors hover:bg-brand-light"
+                className="group relative isolate overflow-hidden whitespace-nowrap rounded-full bg-brand px-[26px] py-3 text-[15px] font-medium text-ink"
               >
-                Request booking →
-              </motion.button>
+                <span aria-hidden="true" className="absolute inset-0 -z-10 -translate-y-[105%] bg-ink transition-transform duration-[350ms] ease-out group-hover:translate-y-0" />
+                <span className="transition-colors duration-[350ms] group-hover:text-white">Request booking</span>
+              </button>
             </div>
           </motion.form>
         )}
